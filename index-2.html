@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crimson Current | WPI RoboSub</title>
+  <meta name="description" content="Crimson Current is a Worcester Polytechnic Institute MQP team building an autonomous underwater vehicle for RoboSub 2027.">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav nav-overlay">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.png" alt="" width="32" height="32">
+        Crimson Current
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#robosub">RoboSub</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero (full screen) ===== -->
+  <section class="hero-full" id="top">
+    <div class="hero-rays"></div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-title">
+      <h1><span class="red">Crimson</span> Current</h1>
+      <div class="hero-rule"></div>
+      <p><span class="nb">Autonomous Underwater Vehicle</span><span class="dot"> · </span><span class="nb">RoboSub 2027</span></p>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll down">
+      <svg viewBox="0 0 44 44"><path d="M8 16 L22 30 L36 16"/></svg>
+    </a>
+  </section>
+
+  <main>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-text">
+          <p class="eyebrow">About us</p>
+          <h2>Who We Are</h2>
+          <p>
+            Crimson Current is a Major Qualifying Project (MQP) team at Worcester Polytechnic Institute.
+            The MQP is WPI's senior capstone, where students take on a substantial, real-world engineering project.
+            Our project is to design and build a fully autonomous underwater vehicle (AUV) from the ground up
+            and compete with it at RoboSub 2027.
+          </p>
+
+          <h3 class="subheading">Our Subteams</h3>
+          <ul class="subteam-list">
+            <li>
+              <h4>Mechanical</h4>
+              <p>The Mechanical team designs and builds the physical submarine, including the frame, mounts, and mechanisms.</p>
+            </li>
+            <li>
+              <h4>Electrical</h4>
+              <p>The Electrical team handles the wiring and electronics, designs custom PCBs, and builds the waterproof electrical box that protects the hardware.</p>
+            </li>
+            <li>
+              <h4>Computer Science</h4>
+              <p>The CS team writes all of the software for the sub, including computer vision and navigation, controls and firmware, task planning, and simulation for testing.</p>
+            </li>
+          </ul>
+          <div class="about-btn-wrap"><a href="team.html" class="btn btn-primary about-btn">Meet The Team</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RoboSub ===== -->
+    <section id="robosub" class="section section-dark">
+      <div class="container">
+        <div class="about-text">
+          <p class="eyebrow">The competition</p>
+          <h2>What is RoboSub?</h2>
+          <p>
+            RoboSub is an international competition where student teams build autonomous underwater robots and test them
+            in a pool through different challenges. Teams from high schools and colleges around the world compete, and the
+            event is run by RoboNation with support from the U.S. Office of Naval Research.
+          </p>
+          <div class="about-btn-wrap">
+            <a href="https://robosub.org" class="btn btn-light" target="_blank" rel="noopener">Visit RoboSub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Crimson Current · Worcester Polytechnic Institute</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', false);
+      })
+    );
+    // Nav turns solid after scrolling past the top of the hero
+    const nav = document.querySelector('.nav-overlay');
+    const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Hero: drifting particles
+    {
+      const c = document.getElementById('hero-canvas');
+      const ctx = c.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let onScreen = true;
+      const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * d; c.height = c.clientHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+      fit(); const ro = new ResizeObserver(fit); ro.observe(c);
+      const io = new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }); io.observe(c);
+      const count = innerWidth < 700 ? 70 : 140;
+      const mote = anyY => ({ x: Math.random() * c.clientWidth, y: anyY ? Math.random() * c.clientHeight : c.clientHeight + 10,
+        r: Math.random() * 2.2 + .4, v: Math.random() * .35 + .1, ph: Math.random() * 6.28, a: Math.random() * .5 + .15, red: Math.random() < .25 });
+      const motes = Array.from({ length: count }, () => mote(true));
+      const draw = t => {
+        const w = c.clientWidth, hh = c.clientHeight;
+        ctx.clearRect(0, 0, w, hh);
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          if (!reduce) { m.y -= m.v; m.x += Math.sin(t / 1800 + m.ph) * .25; }
+          if (m.y < -10) motes[i] = mote(false);
+          const fade = Math.min(1, m.y / (hh * .25));
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283);
+          ctx.fillStyle = m.red ? `rgba(220,90,100,${m.a * fade})` : `rgba(230,230,235,${m.a * fade})`;
+          ctx.fill();
+        }
+      };
+      const loop = t => { if (onScreen) draw(t); requestAnimationFrame(loop); };
+      if (reduce) draw(0); else requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>
