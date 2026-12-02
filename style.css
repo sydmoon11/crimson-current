@@ -190,13 +190,25 @@ p + p { margin-top: 14px; }
 /* Section headings in crimson (lighter crimson on dark backgrounds for contrast) */
 h2 { color: var(--crimson); }
 .section-dark h2 { color: #d0525a; }
-.about-text { max-width: 760px; }
+.about-text {
+  max-width: 900px;
+}
 
 /* Body text in black; eyebrow labels gray; headings crimson */
 #about p, .card p { color: var(--black); }
 #about .eyebrow { color: var(--gray); }
 .about-btn { margin-top: 28px; }
-.about-btn-wrap { text-align: center; }
+.about-btn-wrap {
+  text-align: left;
+}
+
+#about {
+  padding-bottom: 64px;
+}
+
+#robosub {
+  padding-top: 72px;
+}
 #robosub p:not(.eyebrow) { color: #fff; }
 
 /* "Our Subteams" list inside Who We Are */
